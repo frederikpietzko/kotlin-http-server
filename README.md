@@ -1,23 +1,31 @@
-# http-server
+# kotlin-http-server
 
-This project uses [Gradle](https://gradle.org/).
-To build and run the application, use the *Gradle* tool window by clicking the Gradle icon in the right-hand toolbar,
-or run it directly from the terminal:
+This is a simple http server written from scratch for practise.
+It parses HTTP manually and uses a bunch of fun tech I wanted to try out.
 
-* Run `./gradlew run` to build and run the application.
-* Run `./gradlew build` to only build the application.
-* Run `./gradlew check` to run all checks, including tests.
-* Run `./gradlew clean` to clean all build outputs.
+It uses:
+- Java Virtual Threads
+- Java net
+- Java IO
+- Kotlin Coroutines with Virtual Threads as a Dispatcher
+- Kotlinx Serialization
 
-Note the usage of the Gradle Wrapper (`./gradlew`).
-This is the suggested way to use Gradle in production projects.
+On my local machine it easily processes 30k request/sec.
 
-[Learn more about the Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html).
+### Design Decisions
 
-[Learn more about Gradle tasks](https://docs.gradle.org/current/userguide/command_line_interface.html#common_tasks).
+Use the Server as a Function Paradigm inspired by Javalin with and use a Routing DSL inspired by Jetbrains' KTOR.
+Utilize the new Java Virtual Threads Executor as a Coroutine Dispatcher.
 
-This project follows the suggested multi-module setup and consists of the `app` and `utils` subprojects.
-The shared build logic was extracted to a convention plugin located in `buildSrc`.
+I wanted to check how fast this can get and how difficult it would be to implement.
 
-This project uses a version catalog (see `gradle/libs.versions.toml`) to declare and version dependencies
-and both a build cache and a configuration cache (see `gradle.properties`).
+### Inspirations
+
+- Javalin -> Server as a Function Paradigm
+- KTOR -> Routing DSL + Coroutines 
+- Helidon -> Virtual Thread based server using Java 1.1 Apis
+
+### Future Experimentation
+
+- Implement the same Server using Java NIO using Channels as this might be even faster
+- Implement the same Server using kotlinx io + maybe okio
